@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Activity 2 - Bible Verse Design</title>
+    <style>
+        /* Biblical Theme Background */
+        body { 
+            background-color: #2c3e50; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            margin: 0; 
+            font-family: 'Georgia', serif;
+        }
+
+        /* Parchment Style Card */
+        .bible-card {
+            background-color: #f4ecd8;
+            border: 10px double #8b4513;
+            padding: 50px;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .verse-text {
+            font-style: italic;
+            font-size: 1.6rem;
+            color: #5d4037;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        .reference {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #3e2723;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Dropdown and Button Styling */
+        .controls {
+            margin-top: 30px;
+        }
+
+        select {
+            padding: 10px;
+            font-family: 'Georgia', serif;
+            border: 1px solid #8b4513;
+            background: #fff;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bible-card">
+        <!-- Verse Display Area -->
+        <p id="verse" class="verse-text">"For I know the plans I have for you," declares the LORD, "plans to prosper you and not to harm you, plans to give you hope and a future."</p>
+        <p id="ref" class="reference">Jeremiah 29:11</p>
+
+        <!-- Choice Dropdown -->
+        <div class="controls">
+            <label for="verse-select">Choose a Verse:</label><br><br>
+            <select id="verse-select" onchange="changeVerse()">
+                <option value="0">Jeremiah 29:11</option>
+                <option value="1">Psalm 23:1</option>
+                <option value="2">Philippians 4:13</option>
+                <option value="3">Proverbs 3:5</option>
+            </select>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * DOCUMENTATION:
+         * This script uses an array of objects to store different verses.
+         * When the dropdown value changes, the textContent of the 
+         * HTML elements is updated based on the selected index.
+         */
+        const verses = [
+            { text: '"For I know the plans I have for you," declares the LORD, "plans to prosper you and not to harm you, plans to give you hope and a future."', ref: 'Jeremiah 29:11' },
+            { text: '"The LORD is my shepherd; I shall not want."', ref: 'Psalm 23:1' },
+            { text: '"I can do all things through Christ who strengthens me."', ref: 'Philippians 4:13' },
+            { text: '"Trust in the LORD with all your heart and lean not on your own understanding."', ref: 'Proverbs 3:5' }
+        ];
+
+        function changeVerse() {
+            const dropdown = document.getElementById('verse-select');
+            const selectedValue = dropdown.value;
+            
+            // Update the DOM elements
+            document.getElementById('verse').textContent = verses[selectedValue].text;
+            document.getElementById('ref').textContent = verses[selectedValue].ref;
+        }
+    </script>
+</body>
+</html>
